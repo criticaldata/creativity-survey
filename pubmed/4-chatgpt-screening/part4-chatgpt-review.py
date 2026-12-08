@@ -28,17 +28,16 @@ from dotenv import load_dotenv
 # CONFIGURATION
 # =============================================================================
 
-# Load API key from vibe-science .env file
-ENV_PATH = Path("/home/sebasmos/Desktop/AnpassenNN/mit-projects/vibe-science/code copy/part-3-chatgpt-review/.env")
-load_dotenv(ENV_PATH)
+# Load API key from .env file or environment
+load_dotenv()
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 # MODEL = "gpt-4o-mini"
-MODEL = "gpt-5.2"
+MODEL = os.getenv("OPENAI_MODEL", "gpt-5.2")
 # Input/Output paths
-BASE_DIR = Path("/home/sebasmos/Desktop/AnpassenNN/mit-projects/creative-ai/code-pubmed-vertex/part-4-review-chatgpt")
-INPUT_CSV = BASE_DIR / "papers-needs-review-blinded.csv"
-OUTPUT_CSV = BASE_DIR / "papers-reviewed-chatgpt.csv"
-PDF_DIR = BASE_DIR / "papers-20251229T104717Z-1-001" / "papers"
+BASE_DIR = Path(os.getenv("PUBMED_CHATGPT_DIR", Path(__file__).resolve().parent))
+INPUT_CSV = Path(os.getenv("PUBMED_INPUT_CSV", BASE_DIR / "papers-needs-review-blinded.csv"))
+OUTPUT_CSV = Path(os.getenv("PUBMED_OUTPUT_CSV", BASE_DIR / "papers-reviewed-chatgpt.csv"))
+PDF_DIR = Path(os.getenv("PUBMED_PDF_DIR", BASE_DIR / "papers"))
 
 # MDPI journals to exclude
 MDPI_JOURNALS = [

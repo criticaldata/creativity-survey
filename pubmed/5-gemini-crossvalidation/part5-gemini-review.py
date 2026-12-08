@@ -1,8 +1,10 @@
 """
-Part 5: Gemini API-Based Review of Creative AI Papers
+Part 5: Exploratory Gemini API Cross-Validation Script (Not Executed)
 
-This script uses the Google Gemini API to review PDF papers for inclusion in a
-narrative review about Creative AI and Neurosymbolic approaches.
+NOTE: This script was drafted as an exploratory cross-validation prototype using
+the Google Gemini API (gemini-2.0-flash) and was never executed during the scoping
+review. No Gemini outputs were generated, and Gemini played no role in any
+screening decision. It is retained solely for archival transparency.
 
 Decisions: Accept, Reject, Maybe
 Exclusion criteria:
@@ -34,11 +36,11 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")  # set via environment; never hardc
 MODEL = "models/gemini-2.0-flash"  # Using 2.0-flash which has higher rate limits
 
 # Input/Output paths
-BASE_DIR = Path("/home/sebasmos/Desktop/AnpassenNN/mit-projects/creative-ai/code-pubmed-vertex/part-5-gemini")
-PART4_DIR = Path("/home/sebasmos/Desktop/AnpassenNN/mit-projects/creative-ai/code-pubmed-vertex/part-4-review-chatgpt")
-INPUT_CSV = PART4_DIR / "papers-needs-review-blinded.csv"
-OUTPUT_CSV = BASE_DIR / "papers-reviewed-gemini.csv"
-PDF_DIR = PART4_DIR / "papers-20251229T104717Z-1-001" / "papers"
+BASE_DIR = Path(os.getenv("PUBMED_GEMINI_DIR", Path(__file__).resolve().parent))
+PART4_DIR = Path(os.getenv("PUBMED_CHATGPT_DIR", BASE_DIR.parent / "4-chatgpt-screening"))
+INPUT_CSV = Path(os.getenv("PUBMED_INPUT_CSV", PART4_DIR / "papers-needs-review-blinded.csv"))
+OUTPUT_CSV = Path(os.getenv("PUBMED_GEMINI_OUTPUT_CSV", BASE_DIR / "papers-reviewed-gemini.csv"))
+PDF_DIR = Path(os.getenv("PUBMED_PDF_DIR", PART4_DIR / "papers"))
 
 # MDPI journals to exclude
 MDPI_JOURNALS = [

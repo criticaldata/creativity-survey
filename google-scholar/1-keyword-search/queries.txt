@@ -1,0 +1,33 @@
+queries = [
+    # Neurosymbolic foundations
+    ("neurosymbolic AI creativity", 2020),
+    ("symbolic reasoning neural networks creativity", 2020),
+    ("hybrid AI divergent thinking", 2020),
+    
+    # Cognitive architecture
+    ("divergent thinking convergent thinking AI", 2020),
+    ("dual process language models", 2020),
+    ("executive control AI reasoning", 2020),
+    
+    # Uncertainty & exploration
+    ("epistemic uncertainty language models", 2020),
+    ("curiosity driven AI exploration", 2020),
+    ("active learning creativity AI", 2020),
+    
+    # Ensemble methods
+    ("mixture of experts creativity", 2020),
+    ("ensemble methods creative AI", 2020),
+    ("compositional generation multimodal", 2020),
+    
+    # Analogical reasoning (from your outline)
+    ("analogical reasoning language models", 2020),
+    ("large language models analogical reasoning", 2020),
+    
+    # Critical thinking
+    ("critical thinking language models", 2020),
+    ("multimodal reasoning visual language", 2020),
+    
+    # Foundational neuroscience (for context)
+    ("psilocybin default mode network creativity", 2020),
+    ("psychedelic creative cognition", 2020),
+]

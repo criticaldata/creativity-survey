@@ -1,0 +1,13 @@
+BigQuery PubMed Search Results - Processing Statistics
+============================================================
+
+Processed: 2025-12-26 19:07:28
+Total unique papers: 232
+Number of clusters: 5
+
+Papers per cluster:
+  psychedelic creative cognition: 50
+  compositional generation multimodal: 49
+  mixture of experts creativity: 47
+  dual process language models: 45
+  neurosymbolic AI creativity: 41

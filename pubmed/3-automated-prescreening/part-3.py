@@ -2,8 +2,8 @@
 part-3-apply-criteria.py
 Apply Inclusion/Exclusion Criteria to BigQuery PubMed Results (STRICT)
 
-Input: /home/sebasmos/Desktop/AnpassenNN/mit-projects/creative-ai/code-pubmed-vertex/part-2-preprocessong/papers_for_review.csv
-Output: /home/sebasmos/Desktop/AnpassenNN/mit-projects/creative-ai/code-pubmed-vertex/part-3-excl-criteria/
+Input: ../2-deduplicate/papers_for_review.csv (or PUBMED_DEDUP_CSV env var)
+Output: ./ (or PUBMED_PRESCREEN_DIR env var)
 """
 
 import pandas as pd
@@ -262,8 +262,9 @@ def main():
     print("PART 3: APPLY SCREENING CRITERIA (STRICT MODE)")
     print("=" * 70)
 
-    input_file = "/home/sebasmos/Desktop/AnpassenNN/mit-projects/creative-ai/code-pubmed-vertex/part-2-preprocessong/papers_for_review.csv"
-    output_dir = "/home/sebasmos/Desktop/AnpassenNN/mit-projects/creative-ai/code-pubmed-vertex/part-3-excl-criteria"
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    input_file = os.getenv("PUBMED_DEDUP_CSV", os.path.join(script_dir, "../2-deduplicate/papers_for_review.csv"))
+    output_dir = os.getenv("PUBMED_PRESCREEN_DIR", script_dir)
 
     if not os.path.exists(input_file):
         print(f"\nError: '{input_file}' not found!")

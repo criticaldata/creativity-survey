@@ -430,8 +430,8 @@ def main():
     # Get the script's directory
     script_dir = os.path.dirname(os.path.abspath(__file__))
 
-    # Check for input file from part-2
-    input_file = os.path.join(script_dir, "../part-2-concatenate-queries/summary_all_queries.csv")
+    # Check for input file from stage 2
+    input_file = os.getenv("GS_ALL_QUERIES_CSV", os.path.join(script_dir, "../2-merge-deduplicate/summary_all_queries.csv"))
 
     if not os.path.exists(input_file):
         print(f"\nError: '{input_file}' not found!")

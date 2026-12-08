@@ -211,9 +211,9 @@ def main():
     # Get the script's directory
     script_dir = os.path.dirname(os.path.abspath(__file__))
 
-    # Check if queries directory exists (in part-1-apply-criteria)
-    queries_dir = os.path.join(script_dir, "../part-1-apply-criteria/queries")
-    queries_file = os.path.join(script_dir, "../part-1-apply-criteria/queries.txt")
+    # Check if queries directory exists (in 1-keyword-search)
+    queries_dir = os.getenv("GS_QUERIES_DIR", os.path.join(script_dir, "../1-keyword-search/queries"))
+    queries_file = os.getenv("GS_QUERIES_FILE", os.path.join(script_dir, "../1-keyword-search/queries.txt"))
 
     if not os.path.exists(queries_dir):
         print(f"Error: '{queries_dir}' directory not found!")

@@ -19,16 +19,15 @@ from dotenv import load_dotenv
 # CONFIGURATION
 # =============================================================================
 
-# Load API key from vibe-science .env file
-ENV_PATH = Path("/home/sebasmos/Desktop/AnpassenNN/mit-projects/vibe-science/code copy/part-3-chatgpt-review/.env")
-load_dotenv(ENV_PATH)
+# Load API key from .env file or environment
+load_dotenv()
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-MODEL = "gpt-5.2"
+MODEL = os.getenv("OPENAI_MODEL", "gpt-5.2")
 
 # Input/Output paths
-BASE_DIR = Path("/home/sebasmos/Desktop/AnpassenNN/mit-projects/creative-ai/code-google-scholar/part-4-review-chatgpt")
-INPUT_CSV = BASE_DIR / "summary-needs-review - summary-needs-review.csv"
-OUTPUT_CSV = BASE_DIR / "summary-reviewed-chatgpt.csv"
+BASE_DIR = Path(os.getenv("GS_CHATGPT_DIR", Path(__file__).resolve().parent))
+INPUT_CSV = Path(os.getenv("GS_INPUT_CSV", BASE_DIR.parent / "3-automated-prescreening" / "summary-needs-review.csv"))
+OUTPUT_CSV = Path(os.getenv("GS_OUTPUT_CSV", BASE_DIR / "summary-reviewed-chatgpt.csv"))
 
 # Creative AI context for the prompt
 CREATIVE_AI_CONTEXT = """

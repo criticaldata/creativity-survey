@@ -357,8 +357,9 @@ def main():
     print()
     
     # Configuration
-    input_file = "/home/sebasmos/Desktop/AnpassenNN/mit-projects/creative-ai/code-pubmed-vertex/part-1-get-vertexpubmed/data.csv"
-    output_dir = "/home/sebasmos/Desktop/AnpassenNN/mit-projects/creative-ai/code-pubmed-vertex/part-2-preprocessong"
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    input_file = os.getenv("PUBMED_RAW_CSV", os.path.join(script_dir, "../1-semantic-search/data.csv"))
+    output_dir = os.getenv("PUBMED_DEDUP_DIR", script_dir)
     
     # Load data
     df = load_data(input_file)
